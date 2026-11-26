@@ -45,4 +45,8 @@ private/
 
 # keep the example env file
 !.env.example
+
+# vscode files
 thea.code-workspace
+.vscode/*
+!.vscode/extensions.json
