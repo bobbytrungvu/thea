@@ -21,4 +21,8 @@ describe("rangesOverlap", () => {
   it("is false when the ranges are apart", () => {
     expect(rangesOverlap(range("09:00", "10:00"), range("14:00", "15:00"))).toBe(false);
   });
+
+  it("is true when one range is inside the other", () => {
+    expect(rangesOverlap(range("09:00", "12:00"), range("10:00", "11:00"))).toBe(true);
+  });
 });
