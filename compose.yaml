@@ -1,0 +1,21 @@
+# Local development services. Run with: docker compose up -d
+services:
+  db:
+    image: postgres:18
+    environment:
+      # Local-only credentials
+      POSTGRES_USER: thea
+      POSTGRES_PASSWORD: thea
+      POSTGRES_DB: thea
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U thea -d thea"]
+      interval: 2s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db-data:

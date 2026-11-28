@@ -13,7 +13,13 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run lint && npm run typecheck && npm test"
+    "check": "npm run lint && npm run typecheck && npm test",
+    "db:up": "docker compose up -d --wait",
+    "db:migrate": "dbmate --wait --no-dump-schema up",
+    "db:setup": "npm run db:up && npm run db:migrate",
+    "db:rollback": "dbmate --no-dump-schema rollback",
+    "db:status": "dbmate status",
+    "db:new": "dbmate new"
   },
   "dependencies": {
     "next": "16.4.6",
@@ -24,6 +30,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "dbmate": "^2.38.2",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.4.6",
     "typescript": "^5",
