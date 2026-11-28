@@ -10,6 +10,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
+    # A throwaway Postgres for this run only. Same version as local and Neon.
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: thea
+          POSTGRES_PASSWORD: thea
+          POSTGRES_DB: thea
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U thea -d thea"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 10
+
+    # Every step can reach the database through this variable.
+    env:
+      DATABASE_URL: postgres://thea:thea@localhost:5432/thea?sslmode=disable
+
     steps:
       - name: Check out the code
         uses: actions/checkout@v7
@@ -28,6 +48,12 @@ jobs:
 
       - name: Type check
         run: npm run typecheck
+
+      - name: Run migrations
+        run: npm run db:migrate
+
+      - name: Check migrations can be rolled back
+        run: npx dbmate --no-dump-schema rollback && npm run db:migrate
 
       - name: Test
         run: npm test
