@@ -64,7 +64,7 @@ export function AssistantBox() {
       {state.status === "done" && (
         <div style={{ marginTop: "1rem", padding: "1rem", border: "1px solid #888" }}>
           <p>
-            <strong>{describeAction(state.action)}</strong>
+            Result: <strong>{describeAction(state.action)}</strong>
           </p>
           {(() => {
             // The code decides if the action can be confirmed. It does not trust the model.
@@ -72,11 +72,11 @@ export function AssistantBox() {
             if (reason !== null) {
               return state.action.action === "unknown" ? null : <p>Before confirming: {reason}</p>;
             }
-            return (
-              <button disabled title="Booking is not connected yet. This is a preview only.">
-                Confirm (preview only)
-              </button>
-            );
+            // return (
+            //   <button disabled title="Booking is not connected yet. This is a preview only.">
+            //     Confirm (preview only)
+            //   </button>
+            // );
           })()}
           <details open style={{ marginTop: "0.5rem" }}>
             <summary>What the model returned</summary>
