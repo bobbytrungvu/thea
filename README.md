@@ -1,6 +1,6 @@
 # Thea
 
-Booking tool for solo therapists. Clients book through a link and never clash with the therapist's Google Calendar.
+Booking management system for solo therapists. The therapist's Google Calendar is the single source of truth for all bookings, both for private clients via Thea's portal and on Employee Assistance Program (EAP) platforms.
 
 Work in progress. See the `docs` folder for the scope and booking design.
 
