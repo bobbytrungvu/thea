@@ -1,9 +1,20 @@
 "use client";
 
+import { useState } from "react";
 import { authClient } from "@/lib/auth-client";
 
 export function AuthButtons() {
   const { data: session, isPending } = authClient.useSession();
+  const [error, setError] = useState<string | null>(null);
+
+  async function signIn() {
+    setError(null);
+    // On success the browser leaves for Google, so only failures come back here.
+    const result = await authClient.signIn.social({ provider: "google" });
+    if (result.error) {
+      setError("Sign-in failed. Please try again.");
+    }
+  }
 
   if (isPending) {
     return <p>Checking sign-in...</p>;
@@ -11,9 +22,10 @@ export function AuthButtons() {
 
   if (!session) {
     return (
-      <button onClick={() => authClient.signIn.social({ provider: "google" })}>
-        Sign in with Google
-      </button>
+      <div>
+        <button onClick={signIn}>Sign in with Google</button>
+        {error && <p role="alert">{error}</p>}
+      </div>
     );
   }
 
