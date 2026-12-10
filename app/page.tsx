@@ -21,6 +21,8 @@ export default function Home() {
     <main style={{ padding: "2rem" }}>
       <h1>Thea</h1>
       <p>Booking for solo therapists. Work in progress.</p>
+      <AuthButtons />
+      <AssistantBox />
       <Suspense fallback={<p>Checking the database...</p>}>
         <DatabaseStatus />
       </Suspense>
