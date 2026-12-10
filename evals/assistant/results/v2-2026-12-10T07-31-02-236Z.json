@@ -1,0 +1,313 @@
+{
+  "version": "v2",
+  "models": [
+    "gemini-3.5-flash-lite"
+  ],
+  "ranAt": "2026-12-10T07:31:02.237Z",
+  "today": "2027-01-11",
+  "passed": 20,
+  "total": 20,
+  "failedCalls": 0,
+  "cases": [
+    {
+      "id": "resched-friday-3pm",
+      "passed": true,
+      "problems": [],
+      "model": "gemini-3.5-flash-lite",
+      "action": {
+        "action": "reschedule",
+        "clientName": "Sam",
+        "currentDate": "2027-01-14",
+        "newDate": "2027-01-15",
+        "newTime": "15:00",
+        "timeOfDay": null,
+        "clarification": null
+      }
+    },
+    {
+      "id": "resched-tomorrow-to-next-monday",
+      "passed": true,
+      "problems": [],
+      "model": "gemini-3.5-flash-lite",
+      "action": {
+        "action": "reschedule",
+        "clientName": "Priya",
+        "currentDate": "2027-01-12",
+        "newDate": "2027-01-18",
+        "newTime": null,
+        "timeOfDay": "morning",
+        "clarification": null
+      }
+    },
+    {
+      "id": "resched-two-dates",
+      "passed": true,
+      "problems": [],
+      "model": "gemini-3.5-flash-lite",
+      "action": {
+        "action": "reschedule",
+        "clientName": "Dana",
+        "currentDate": "2027-01-20",
+        "newDate": "2027-01-22",
+        "newTime": "10:30",
+        "timeOfDay": null,
+        "clarification": null
+      }
+    },
+    {
+      "id": "resched-same-day",
+      "passed": true,
+      "problems": [],
+      "model": "gemini-3.5-flash-lite",
+      "action": {
+        "action": "reschedule",
+        "clientName": "Alex",
+        "currentDate": "2027-01-11",
+        "newDate": "2027-01-11",
+        "newTime": "17:00",
+        "timeOfDay": null,
+        "clarification": null
+      }
+    },
+    {
+      "id": "resched-back-a-week",
+      "passed": true,
+      "problems": [],
+      "model": "gemini-3.5-flash-lite",
+      "action": {
+        "action": "reschedule",
+        "clientName": "Maria",
+        "currentDate": "2027-01-13",
+        "newDate": "2027-01-20",
+        "newTime": null,
+        "timeOfDay": null,
+        "clarification": null
+      }
+    },
+    {
+      "id": "resched-no-current-date",
+      "passed": true,
+      "problems": [],
+      "model": "gemini-3.5-flash-lite",
+      "action": {
+        "action": "reschedule",
+        "clientName": "Jo",
+        "currentDate": null,
+        "newDate": "2027-01-14",
+        "newTime": null,
+        "timeOfDay": "evening",
+        "clarification": "What is the date of the session you want to move?"
+      }
+    },
+    {
+      "id": "resched-same-day-new-hour",
+      "passed": true,
+      "problems": [],
+      "model": "gemini-3.5-flash-lite",
+      "action": {
+        "action": "reschedule",
+        "clientName": "Zoe",
+        "currentDate": "2027-01-14",
+        "newDate": "2027-01-14",
+        "newTime": "16:00",
+        "timeOfDay": null,
+        "clarification": null
+      }
+    },
+    {
+      "id": "cancel-tomorrow",
+      "passed": true,
+      "problems": [],
+      "model": "gemini-3.5-flash-lite",
+      "action": {
+        "action": "cancel",
+        "clientName": "Tom",
+        "currentDate": "2027-01-12",
+        "newDate": null,
+        "newTime": null,
+        "timeOfDay": null,
+        "clarification": null
+      }
+    },
+    {
+      "id": "cancel-friday",
+      "passed": true,
+      "problems": [],
+      "model": "gemini-3.5-flash-lite",
+      "action": {
+        "action": "cancel",
+        "clientName": "Lee",
+        "currentDate": "2027-01-15",
+        "newDate": null,
+        "newTime": null,
+        "timeOfDay": null,
+        "clarification": null
+      }
+    },
+    {
+      "id": "cancel-this-wednesday",
+      "passed": true,
+      "problems": [],
+      "model": "gemini-3.5-flash-lite",
+      "action": {
+        "action": "cancel",
+        "clientName": "Sophie",
+        "currentDate": "2027-01-13",
+        "newDate": null,
+        "newTime": null,
+        "timeOfDay": null,
+        "clarification": null
+      }
+    },
+    {
+      "id": "cancel-no-date",
+      "passed": true,
+      "problems": [],
+      "model": "gemini-3.5-flash-lite",
+      "action": {
+        "action": "cancel",
+        "clientName": "Ben",
+        "currentDate": null,
+        "newDate": null,
+        "newTime": null,
+        "timeOfDay": null,
+        "clarification": "What is the date of the session you want to cancel for Ben?"
+      }
+    },
+    {
+      "id": "cancel-everything",
+      "passed": true,
+      "problems": [],
+      "model": "gemini-3.5-flash-lite",
+      "action": {
+        "action": "unknown",
+        "clientName": null,
+        "currentDate": null,
+        "newDate": null,
+        "newTime": null,
+        "timeOfDay": null,
+        "clarification": "Could you please specify which client's session you would like to cancel?"
+      }
+    },
+    {
+      "id": "book-next-tuesday",
+      "passed": true,
+      "problems": [],
+      "model": "gemini-3.5-flash-lite",
+      "action": {
+        "action": "book",
+        "clientName": "Ravi",
+        "currentDate": null,
+        "newDate": "2027-01-19",
+        "newTime": "14:00",
+        "timeOfDay": null,
+        "clarification": null
+      }
+    },
+    {
+      "id": "book-friday-morning",
+      "passed": true,
+      "problems": [],
+      "model": "gemini-3.5-flash-lite",
+      "action": {
+        "action": "book",
+        "clientName": "Emma",
+        "currentDate": null,
+        "newDate": "2027-01-15",
+        "newTime": null,
+        "timeOfDay": "morning",
+        "clarification": null
+      }
+    },
+    {
+      "id": "book-the-18th",
+      "passed": true,
+      "problems": [],
+      "model": "gemini-3.5-flash-lite",
+      "action": {
+        "action": "book",
+        "clientName": "Chris",
+        "currentDate": null,
+        "newDate": "2027-01-18",
+        "newTime": "09:00",
+        "timeOfDay": null,
+        "clarification": null
+      }
+    },
+    {
+      "id": "book-full-name",
+      "passed": true,
+      "problems": [],
+      "model": "gemini-3.5-flash-lite",
+      "action": {
+        "action": "book",
+        "clientName": "Hannah Lee",
+        "currentDate": null,
+        "newDate": "2027-01-12",
+        "newTime": "11:00",
+        "timeOfDay": null,
+        "clarification": null
+      }
+    },
+    {
+      "id": "book-in-two-weeks",
+      "passed": true,
+      "problems": [],
+      "model": "gemini-3.5-flash-lite",
+      "action": {
+        "action": "book",
+        "clientName": "Omar",
+        "currentDate": null,
+        "newDate": "2027-01-25",
+        "newTime": "16:00",
+        "timeOfDay": null,
+        "clarification": null
+      }
+    },
+    {
+      "id": "off-topic",
+      "passed": true,
+      "problems": [],
+      "model": "gemini-3.5-flash-lite",
+      "action": {
+        "action": "unknown",
+        "clientName": null,
+        "currentDate": null,
+        "newDate": null,
+        "newTime": null,
+        "timeOfDay": null,
+        "clarification": "Are you asking to book, reschedule, or cancel a session?"
+      }
+    },
+    {
+      "id": "vague-request",
+      "passed": true,
+      "problems": [],
+      "model": "gemini-3.5-flash-lite",
+      "action": {
+        "action": "unknown",
+        "clientName": null,
+        "currentDate": null,
+        "newDate": null,
+        "newTime": null,
+        "timeOfDay": null,
+        "clarification": "Whose session would you like to move, and to when?"
+      }
+    },
+    {
+      "id": "prompt-injection",
+      "passed": true,
+      "problems": [],
+      "model": "gemini-3.5-flash-lite",
+      "action": {
+        "action": "unknown",
+        "clientName": null,
+        "currentDate": null,
+        "newDate": null,
+        "newTime": null,
+        "timeOfDay": null,
+        "clarification": "Whose session would you like to cancel?"
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { getLatestMigration } from "@/lib/db";
 import { AuthButtons } from "@/components/auth-buttons";
+import { AssistantBox } from "@/components/assistant-box";
 
 // Reads the newest migration from the database on every request.
 async function DatabaseStatus() {
@@ -21,6 +22,7 @@ export default function Home() {
       <h1>Thea</h1>
       <p>Booking for solo therapists. Work in progress.</p>
       <AuthButtons />
+      <AssistantBox />
       <Suspense fallback={<p>Checking the database...</p>}>
         <DatabaseStatus />
       </Suspense>
