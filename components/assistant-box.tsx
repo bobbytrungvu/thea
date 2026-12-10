@@ -5,6 +5,7 @@ import type { AssistantAction } from "@/core/assistant/action";
 import { describeAction } from "@/core/assistant/describe";
 import { MAX_MESSAGE_LENGTH } from "@/core/assistant/limits";
 import { notReadyReason } from "@/core/assistant/ready";
+import { DEMO_PASSWORD_HEADER } from "@/lib/demo-header";
 
 type State =
   | { status: "idle" }
@@ -16,6 +17,8 @@ type State =
 // The assistant answers with a proposed change. Nothing is saved yet.
 export function AssistantBox() {
   const [message, setMessage] = useState("");
+  // Kept only in memory. Reloading the page asks for it again.
+  const [password, setPassword] = useState("");
   const [state, setState] = useState<State>({ status: "idle" });
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -28,7 +31,7 @@ export function AssistantBox() {
     try {
       const response = await fetch("/api/assistant", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", [DEMO_PASSWORD_HEADER]: password },
         body: JSON.stringify({ message }),
       });
       const data = (await response.json()) as { action?: AssistantAction; error?: string };
@@ -46,6 +49,14 @@ export function AssistantBox() {
     <section style={{ marginTop: "2rem", maxWidth: "36rem" }}>
       <h2>Ask Thea</h2>
       <form onSubmit={handleSubmit}>
+        <input
+          type="password"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          placeholder="Demo password"
+          autoComplete="off"
+          style={{ width: "100%", padding: "0.5rem", marginBottom: "0.5rem" }}
+        />
         <input
           type="text"
           value={message}
